@@ -4,11 +4,9 @@
   "private": true,
   "description": "3Q final assignment Q&A web app",
   "main": "server.js",
-  "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev --name init"
+"scripts": {
+  "postinstall": "prisma generate"
+}
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",

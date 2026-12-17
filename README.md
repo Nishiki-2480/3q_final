@@ -16,4 +16,8 @@
 
 `DATABASE_URL`で指定したデータベースが存在しない場合、画面に「DATABASE_URLとDB接続を確認してください」と表示されます。PostgreSQLが起動していること、データベース名・ユーザー名・ポートが`.env`と一致していることを確認してください。
 
+## Renderへのデプロイ
+
+`render.yaml`を使うと、WebサービスとPostgreSQLをまとめて作成できます。RenderでGitHubリポジトリを接続し、`Nishiki-2480/3q_final`を選択してBlueprintとしてデプロイしてください。本番起動時に`prisma migrate deploy`が実行されます。
+
 質問削除時は、Prismaの `onDelete: Cascade` により関連回答もDBから削除されます。サーバー側でも必須項目を検証しています。
