@@ -1,0 +1,65 @@
+<%- include('partials/header', { title: question.title + ' | Campus Q&A' }) %>
+    <% if (typeof errors !=='undefined' && errors.length) { %>
+        <div class="alert">
+            <ul>
+                <% errors.forEach(e=> { %><li>
+                        <%= e %>
+                    </li>
+                    <% }) %>
+            </ul>
+        </div>
+        <% } %><a class="back" href="/">← 質問一覧に戻る</a>
+            <article class="detail">
+                <div class="card-top"><span class="tag">
+                        <%= categories[question.category] %>
+                    </span><span class="date">
+                        <%= question.createdAt.toLocaleString('ja-JP') %>
+                    </span></div>
+                <h1>
+                    <%= question.title %>
+                </h1>
+                <p class="author">投稿者：<%= question.author %>
+                </p>
+                <div class="detail-content">
+                    <%= question.content %>
+                </div>
+                <div class="detail-actions"><a class="button ghost" href="/questions/<%= question.id %>/edit">編集</a>
+                    <form method="post" action="/questions/<%= question.id %>"
+                        onsubmit="return confirm('この質問と回答を削除しますか？')"><input type="hidden" name="_method"
+                            value="DELETE"><button class="button danger">削除</button></form>
+                </div>
+            </article>
+            <section class="answers">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ANSWERS</p>
+                        <h2>回答 <small>
+                                <%= question.answers.length %>件
+                            </small></h2>
+                    </div>
+                </div>
+                <% if (!question.answers.length) { %>
+                    <div class="empty">まだ回答がありません。最初の回答を投稿しましょう。</div>
+                    <% } %>
+                        <% question.answers.forEach(answer=> { %><article class="answer">
+                                <div><strong>
+                                        <%= answer.author %>
+                                    </strong><span class="date">
+                                        <%= answer.createdAt.toLocaleString('ja-JP') %>
+                                    </span></div>
+                                <p>
+                                    <%= answer.content %>
+                                </p>
+                                <form method="post" action="/answers/<%= answer.id %>"
+                                    onsubmit="return confirm('この回答を削除しますか？')"><input type="hidden" name="_method"
+                                        value="DELETE"><button class="link-danger">回答を削除</button></form>
+                            </article>
+                            <% }) %>
+                                <form class="form-card answer-form" method="post"
+                                    action="/questions/<%= question.id %>/answers">
+                                    <h3>回答を投稿</h3><label>回答者名<input required maxlength="60"
+                                            name="author"></label><label>回答内容<textarea required name="content"
+                                            rows="5"></textarea></label><button class="button primary">回答を投稿する</button>
+                                </form>
+            </section>
+            <%- include('partials/footer') %>

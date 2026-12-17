@@ -1,0 +1,38 @@
+<%- include('partials/header', { title: '質問一覧 | Campus Q&A' }) %>
+    <form class="search" method="get" action="/"><input name="keyword" value="<%= keyword %>"
+            placeholder="キーワードで質問を検索"><select name="category">
+            <option value="">すべてのカテゴリ</option>
+            <% Object.entries(categories).forEach(([key, label])=> { %><option value="<%= key %>" <%=category===key
+                    ? 'selected' : '' %>><%= label %>
+                </option>
+                <% }) %>
+        </select><button class="button primary">検索</button></form>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">QUESTIONS</p>
+            <h2>新着の質問</h2>
+        </div><span class="count">
+            <%= questions.length %>件
+        </span>
+    </div>
+    <% if (!questions.length) { %>
+        <div class="empty">質問が見つかりませんでした。条件を変えて検索してください。</div>
+        <% } %>
+            <div class="question-grid">
+                <% questions.forEach(q=> { %><article class="card">
+                        <div class="card-top"><span class="tag">
+                                <%= categories[q.category] %>
+                            </span><span class="date">
+                                <%= q.createdAt.toLocaleDateString('ja-JP') %>
+                            </span></div>
+                        <h3><a href="/questions/<%= q.id %>">
+                                <%= q.title %>
+                            </a></h3>
+                        <p class="excerpt">
+                            <%= q.content.length> 110 ? q.content.slice(0, 110) + '…' : q.content %>
+                        </p>
+                        <div class="meta"><span>by <%= q.author %></span><span>回答 <%= q._count.answers %>件</span></div>
+                    </article>
+                    <% }) %>
+            </div>
+            <%- include('partials/footer') %>

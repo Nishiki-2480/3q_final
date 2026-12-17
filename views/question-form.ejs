@@ -1,0 +1,38 @@
+<%- include('partials/header', { title: formTitle + ' | Campus Q&A' }) %>
+    <div class="form-wrap">
+        <p class="eyebrow">QUESTION</p>
+        <h1>
+            <%= formTitle %>
+        </h1>
+        <% if (errors.length) { %>
+            <div class="alert">
+                <ul>
+                    <% errors.forEach(e=> { %><li>
+                            <%= e %>
+                        </li>
+                        <% }) %>
+                </ul>
+            </div>
+            <% } %>
+                <form class="form-card" method="post"
+                    action="<%= question.id ? '/questions/' + question.id : '/questions' %>">
+                    <% if (question.id) { %><input type="hidden" name="_method" value="PUT">
+                        <% } %><label>タイトル<input required maxlength="120" name="title"
+                                    value="<%= question.title || '' %>"></label><label>質問内容<textarea required
+                                    name="content" rows="8"><%= question.content || '' %></textarea></label>
+                            <div class="two-col"><label>投稿者名<input required maxlength="60" name="author"
+                                        value="<%= question.author || '' %>"></label><label>カテゴリ<select required
+                                        name="category">
+                                        <option value="">選択してください</option>
+                                        <% Object.entries(categories).forEach(([key, label])=> { %><option
+                                                value="<%= key %>" <%=question.category===key ? 'selected' : '' %>><%=
+                                                    label %>
+                                            </option>
+                                            <% }) %>
+                                    </select></label></div>
+                            <div class="form-actions"><a class="button ghost"
+                                    href="<%= question.id ? '/questions/' + question.id : '/' %>">キャンセル</a><button
+                                    class="button primary">保存する</button></div>
+                </form>
+    </div>
+    <%- include('partials/footer') %>
