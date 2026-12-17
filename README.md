@@ -8,13 +8,17 @@
    ```bash
    createdb -U <PostgreSQLユーザー名> qna_app
    ```
-2. `.env.example` を `.env` にコピーし、`DATABASE_URL` を自分の環境に合わせる。
+2. `.env.example` を `.env` にコピーし、`POSTGRES_PRISMA_URL`と`POSTGRES_URL_NON_POOLING`を自分の環境に合わせる。
 3. `npm install`
 4. `npx prisma generate`
 5. `npx prisma migrate dev --name init`
 6. `npm start` → http://localhost:3000
 
-`DATABASE_URL`で指定したデータベースが存在しない場合、画面に「DATABASE_URLとDB接続を確認してください」と表示されます。PostgreSQLが起動していること、データベース名・ユーザー名・ポートが`.env`と一致していることを確認してください。
+`POSTGRES_PRISMA_URL`で指定したデータベースが存在しない場合、画面にDB接続エラーが表示されます。PostgreSQLが起動していること、データベース名・ユーザー名・ポートが`.env`と一致していることを確認してください。
+
+## Vercelへのデプロイ
+
+`api/index.js`をVercelのエントリーポイントとして使うServerless Functions構成です。VercelのStorageでNeonを作成してプロジェクトに接続し、`POSTGRES_PRISMA_URL`と`POSTGRES_URL_NON_POOLING`を環境変数として設定してください。GitHubの`main`ブランチをVercelにImportすると自動デプロイされます。
 
 ## Renderへのデプロイ
 
