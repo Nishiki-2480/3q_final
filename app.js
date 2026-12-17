@@ -92,6 +92,6 @@ app.delete('/answers/:id', async (req, res, next) => {
   try { const answer = await prisma.answer.delete({ where: { id: Number(req.params.id) } }); res.redirect(`/questions/${answer.questionId}`); } catch (err) { next(err); }
 });
 
-app.use((err, req, res, next) => { console.error(err); res.status(500).render('error', { message: 'サーバーでエラーが発生しました。POSTGRES_PRISMA_URLとDB接続を確認してください。' }); });
+app.use((err, req, res, next) => { console.error(err); res.status(500).render('error', { message: 'サーバーでエラーが発生しました。DATABASE_URLとDB接続を確認してください。' }); });
 
 module.exports = app;
